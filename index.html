@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Random Test Data Generator | Enterprise Banking</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-shield-halved"></i>
+                <span>DataForge <small>AI</small></span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="fas fa-history"></i> History</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Enterprise Edition v1.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search tables or schemas...">
+                </div>
+                <div class="user-profile">
+                    <span class="user-name">Pushkar</span>
+                    <div class="avatar">P</div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="welcome-section">
+                    <h1>Test Data Generator</h1>
+                    <p>Upload your Oracle SQL schema Excel to generate realistic AI-powered test data.</p>
+                </div>
+
+                <div class="generator-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-upload"></i> Upload Schema</h2>
+                    </div>
+                    
+                    <div class="upload-zone" id="drop-zone">
+                        <i class="fas fa-file-excel"></i>
+                        <p>Drag and drop your Excel file here</p>
+                        <span>or</span>
+                        <button class="btn-secondary" onclick="document.getElementById('file-input').click()">Browse Files</button>
+                        <input type="file" id="file-input" hidden accept=".xlsx, .xls">
+                    </div>
+                    
+                    <div class="file-info" id="file-info" style="display: none;">
+                        <i class="fas fa-file-invoice"></i>
+                        <span id="filename-display">No file selected</span>
+                        <i class="fas fa-times remove-file" id="remove-file"></i>
+                    </div>
+
+                    <div class="options-section">
+                        <div class="input-group">
+                            <label for="record-count">Number of Records</label>
+                            <select id="record-count">
+                                <option value="100">100 Records</option>
+                                <option value="500">500 Records</option>
+                                <option value="1000">1,000 Records</option>
+                                <option value="5000">5,000 Records</option>
+                                <option value="10000">10,000 Records</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn-primary" id="generate-btn" disabled>
+                            <span class="btn-text">Generate Test Data</span>
+                            <div class="spinner" id="btn-spinner" style="display: none;"></div>
+                        </button>
+                    </div>
+
+                    <div class="progress-container" id="progress-container" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p id="progress-status">Processing schema...</p>
+                    </div>
+
+                    <div class="result-section" id="result-section" style="display: none;">
+                        <div class="success-banner">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h3>Generation Successful!</h3>
+                                <p>Your test data is ready for download.</p>
+                            </div>
+                        </div>
+                        <a href="#" id="download-link" class="btn-success">
+                            <i class="fas fa-download"></i> Download Excel Output
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
